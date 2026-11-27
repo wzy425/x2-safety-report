@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小鹏汇天旅航者 X2：全方位安全分析 | 飞行汽车技术基础课程作业-2</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+  :root{
+    --ink:#16233a; --ink-soft:#3c4a63; --muted:#6b778c;
+    --line:#e4e8f0; --bg:#f6f8fb; --card:#ffffff;
+    --brand:#1f5fa8; --brand-deep:#123a63; --accent:#2e9cd6;
+    --warn:#b8741a; --good:#1f8a5b; --danger:#c0392b; --shadow:0 6px 24px rgba(22,35,58,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+  header.hero{background:linear-gradient(160deg,#0d2b47 0%,var(--brand-deep) 0%,var(--brand) 55%,var(--accent) 100%);color:#fff;padding:64px 0 48px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin-bottom:18px}
+  h1{font-family:"Noto Serif SC",serif;font-size:34px;line-height:1.35;font-weight:900;margin-bottom:14px}
+  .subtitle{font-size:17px;opacity:.92;max-width:720px}
+  .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;opacity:.9}
+  .meta span{display:inline-flex;align-items:center;gap:8px}
+  .meta b{font-weight:500}
+
+  nav.toc{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px;margin:-30px auto 40px;padding:22px 26px;position:relative;z-index:2}
+  nav.toc h2{font-size:15px;color:var(--muted);letter-spacing:.1em;margin-bottom:14px;font-weight:600}
+  nav.toc ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:15px}
+  nav.toc a:hover{color:var(--brand)}
+  nav.toc .num{color:var(--brand);font-weight:700;margin-right:8px}
+
+  section{margin-bottom:46px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+  .sec-head .no{font-family:"Noto Serif SC",serif;font-size:15px;color:var(--brand);font-weight:700;white-space:nowrap}
+  h2.title{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:700;color:var(--ink)}
+  h3{font-size:17px;margin:22px 0 10px;color:var(--brand-deep)}
+  p{margin-bottom:14px;color:var(--ink-soft)}
+  .lead{font-size:17px;color:var(--ink)}
+  strong{color:var(--ink)}
+  .en{color:var(--muted);font-size:14px;font-weight:400}
+
+  figure{margin:22px 0}
+  figure img{width:100%;border-radius:12px;box-shadow:var(--shadow);display:block}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);margin:18px 0}
+  .callout{border-left:4px solid var(--brand);background:#f0f6fc;border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0;color:var(--ink-soft)}
+  .callout.warn{border-color:var(--warn);background:#fdf6ec}
+  .callout.danger{border-color:var(--danger);background:#fdeeee}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--brand-deep);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td .tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12.5px;font-weight:600}
+  .t-good{background:#e6f4ec;color:var(--good)}
+  .t-mid{background:#fdf1e0;color:var(--warn)}
+  .t-low{background:#fdeaea;color:var(--danger)}
+
+  .spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+  .spec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .spec .v{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;color:var(--brand)}
+  .spec .k{font-size:13px;color:var(--muted);margin-top:4px}
+
+  ul.check{list-style:none;margin:12px 0}
+  ul.check li{padding-left:24px;position:relative;margin-bottom:8px;color:var(--ink-soft)}
+  ul.check li::before{content:"▸";position:absolute;left:0;color:var(--brand)}
+
+  .tree{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-family:"Consolas","Noto Sans SC",monospace;font-size:13.5px;line-height:2;color:var(--ink-soft);overflow-x:auto}
+  .tree b{color:var(--brand-deep)}
+  .tree .lvl1{padding-left:0}
+  .tree .lvl2{padding-left:22px}
+  .tree .lvl3{padding-left:44px}
+
+  ol.refs{padding-left:22px;font-size:13.5px;color:var(--muted)}
+  ol.refs li{margin-bottom:10px;line-height:1.7}
+  ol.refs a{color:var(--brand);text-decoration:none}
+  ol.refs a:hover{text-decoration:underline}
+
+  footer{background:var(--brand-deep);color:#dbe6f2;text-align:center;padding:30px 24px;font-size:13.5px;margin-top:50px}
+
+  @media(max-width:720px){
+    h1{font-size:26px}
+    nav.toc ol{grid-template-columns:1fr}
+    .spec-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">飞行汽车技术基础 · 课程作业-2 · 深度安全分析</div>
+    <h1>小鹏汇天旅航者 X2：系统安全工程与全方位安全分析</h1>
+    <p class="subtitle">沿用上一作业选定的载人 eVTOL 平台，从安全目标、系统边界、危险源识别、失效模式、冗余与应急救生、适航审定到运行风险，逐项审视 X2 在结构、动力、飞控、电池与人因层面的安全设计与残余风险。</p>
+    <div class="meta">
+      <span><b>分析对象：</b>小鹏汇天 XPeng AeroHT 旅航者 X2（Voyager X2）双人多旋翼 eVTOL</span>
+      <span><b>证据截止：</b>2026 年 11 月</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TOC ================= -->
+<nav class="toc wrap">
+  <h2>文章目录 / Contents</h2>
+  <ol>
+    <li><a href="#s0"><span class="num">01</span>分析摘要与安全结论</a></li>
+    <li><a href="#s1"><span class="num">02</span>安全目标与适航安全等级</a></li>
+    <li><a href="#s2"><span class="num">03</span>系统边界与任务剖面</a></li>
+    <li><a href="#s3"><span class="num">04</span>危险源识别与风险分级</a></li>
+    <li><a href="#s4"><span class="num">05</span>结构与动力系统安全分析</a></li>
+    <li><a href="#s5"><span class="num">06</span>飞控、供电与通信冗余</a></li>
+    <li><a href="#s6"><span class="num">07</span>电池与热失控安全</a></li>
+    <li><a href="#s7"><span class="num">08</span>故障树分析（FTA）</a></li>
+    <li><a href="#s8"><span class="num">09</span>失效模式与影响分析（FMEA）</a></li>
+    <li><a href="#s9"><span class="num">10</span>应急救生与地面人员隔离</a></li>
+    <li><a href="#s10"><span class="num">11</span>适航审定与运行安全</a></li>
+    <li><a href="#s11"><span class="num">12</span>残余风险与改进建议</a></li>
+    <li><a href="#s12"><span class="num">13</span>参考文献 References</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 01 摘要 ================= -->
+<section id="s0">
+  <div class="sec-head"><span class="no">01</span><h2 class="title">分析摘要与安全结论 <span class="en">Executive Safety Summary</span></h2>
+  <p class="lead">本报告延续上一作业对旅航者 X2 的产品调研，把视角从“能不能飞、能不能商用”转向“在各种失效与极端条件下，乘员与地面人员是否仍然安全”。分析按系统安全工程的一般流程展开：先确立安全目标与等级，再划定系统边界和任务剖面，逐项识别危险源、评估失效后果，核对现有冗余与救生措施，最后对照适航与运行要求给出残余风险判断。</p>
+  <div class="card">
+    <p><strong>三点核心判断：</strong></p>
+    <ul class="check">
+      <li><strong>已有较完整的冗余骨架：</strong>X2 采用 4 轴 8 桨分布式动力，公开口径为保留 6 副旋翼即可安全起降；飞控三套互为备份、可在毫秒级切换；动力、供电、通信、操控等关键系统均有冗余备份，并配备整机多伞救生系统。</li>
+      <li><strong>安全论证仍处于工程演示阶段：</strong>公开材料以“设计冗余 + 演示级试飞”为主，缺少面向载人适航的定量失效概率、疲劳寿命、热失控隔离与故障注入试验的完整披露；X2 本身是验证平台，承接商业运营的后续飞行体 TC 仍在审定最后阶段。</li>
+      <li><strong>残余风险集中在电池、低空突发失效、城市地面暴露与人因四个方面：</strong>锂电池热失控、旋翼/电机单点失效后的姿态裕度、50 米以下开伞窗口、城市上空坠落与围观人员隔离，以及乘员/试飞员训练与程序，是必须在取证与运营前闭合的关键安全项。</li>
+    </ul>
+  </div>
+  <div class="callout">本报告区分三类证据：企业官方披露的设计方案、公开试飞/演示记录、以及适航与行业标准要求。设计上“留有备份”不等于“已验证在规定概率下安全”；在正式安全案例与适航证据补齐前，不对载人商业运行的安全性下结论。</div>
+</section>
+
+<!-- ================= 02 安全目标 ================= -->
+<section id="s1">
+  <div class="sec-head"><span class="no">02</span><h2 class="title">安全目标与适航安全等级 <span class="en">Safety Objectives and Classification</span></h2>
+  <p>载人飞行器的安全论证不能用“能自动返航”作为结论。航空安全先定义安全目标：把可能的失效状态按对乘员、第三方和任务的影响分级，再为每一级分配可接受的失效概率，最后用系统架构和验证证据去满足它。</p>
+
+  <h3>失效状态等级与概率目标（运输类/载人 eVTOL 通行口径）</h3>
+  <table>
+    <tr><th>失效状态</th><th>对飞行与乘员的影响</th><th>典型概率目标（每飞行小时）</th><th>对应 X2 场景</th></tr>
+    <tr><td>灾难性 Catastrophic</td><td>航空器失控、乘员死亡或重伤，或地面第三方严重伤亡</td><td>≤ 10⁻⁷ ～ 10⁻⁹</td><td>多旋翼/多动力同时失效、飞控全面失效、电池热失控引燃结构</td></tr>
+    <tr><td>危险 Hazardous</td><td>安全裕度显著下降，乘员承受较大载荷或必须立即处置</td><td>≤ 10⁻⁷ ～ 10⁻⁸</td><td>单侧多桨失效、关键系统双份冗余同时故障、强风偏离航线</td></tr>
+    <tr><td>重大 Major</td><td>安全裕度降低，任务受限，乘员轻微不适</td><td>≤ 10⁻⁵ ～ 10⁻⁶</td><td>单电机/单桨失效、单套飞控切换、传感器告警</td></tr>
+    <tr><td>轻微 Minor / 无影响</td><td>基本不影响安全，仅增加机组工作量或轻微不适</td><td>≤ 10⁻³ 量级</td><td>个别仪表提示、非关键附件故障</td></tr>
+  </table>
+  <p>行业资料显示，载人 eVTOL 即便载客量小，因飞行区域可能临近城市稠密区、事故代价高，其灾难性失效概率要求与大型运输类有人机处于同一量级（10⁻⁷～10⁻⁹）；货运/无人驾驶机型可适当放宽。X2 为双人有人驾驶平台，应按载人等级建立安全目标。</p>
+
+  <div class="callout warn">安全目标必须在概念设计阶段就约束架构、供应商选型、软件保证等级（如 DO-178C 对应等级）与验证程序，而不是在样机飞起来之后再“补测试”。冗余数量、备份切换时间、应急着陆能力，都要回溯到上述等级与概率目标。</div>
+</section>
+
+<!-- ================= 03 系统边界 ================= -->
+<section id="s2">
+  <div class="sec-head"><span class="no">03</span><h2 class="title">系统边界与任务剖面 <span class="en">System Boundary and Mission Profile</span></h2>
+  <p>安全分析先要划定“分析对象到哪里为止”。本报告把 X2 视为一个由机体结构、推进、飞控与航电、能源、救生与人因/运营程序共同组成的航空器系统；地面设施、通信导航监视网络与空管程序作为外部运行环境纳入风险讨论，但不替代整机自身的安全论证。</p>
+
+  <h3>典型任务剖面（短途、受控、低高度）</h3>
+  <table>
+    <tr><th>阶段</th><th>关键动作</th><th>主要安全关切</th></tr>
+    <tr><td>起飞前检查</td><td>电池电量/健康、旋翼与桨叶、飞控自检、气象与净空确认、乘员约束</td><td>带病起飞、载重超标、气象窗口误判</td></tr>
+    <tr><td>垂直起飞 / 爬升</td><td>多旋翼同步加速，离地至设计高度（≤1000 m）</td><td>瞬时高功率、电机温升、地面效应、离地姿态偏差</td></tr>
+    <tr><td>巡航 / 平飞</td><td>自动或手动航线飞行，环境感知与返航辅助</td><td>旋翼/电机失效、阵风扰动、传感器冲突、通信丢失</td></tr>
+    <tr><td>进近 / 降落</td><td>下降、对准起降点、减速接地</td><td>下降率过大、着陆点障碍物、地面风与下洗</td></tr>
+    <tr><td>应急状态</td><td>失效识别、冗余切换、受控迫降或开伞救生</td><td>切换失败、开伞高度不足、坠落地面人员</td></tr>
+  </table>
+
+  <figure>
+    <img src="assets/x2-flight.jpg" alt="X2 在空中飞行">
+    <figcaption>图 1：旅航者 X2 飞行实拍。当前演示飞行以短途、受控空域、良好气象为前提，任务剖面远窄于未来城市通勤运行。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 04 危险源识别 ================= -->
+<section id="s3">
+  <div class="sec-head"><span class="no">04</span><h2 class="title">危险源识别与风险分级 <span class="en">Hazard Identification</span></h2>
+  <p>按子系统逐类识别危险源，结合“后果严重度 × 发生可能性 × 可探测性”做初步分级。下表为面向 X2 构型的危险源清单，风险等级为教学研判，最终等级应以正式安全案例与试验数据为准。</p>
+  <table>
+    <tr><th>编号</th><th>危险源 / 失效场景</th><th>所属子系统</th><th>后果</th><th>初始风险</th></tr>
+    <tr><td>H1</td><td>单副旋翼/电机停转或异常</td><td>推进</td><td>升力与力矩不对称，姿态偏斜，需其余动力补偿</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>H2</td><td>同侧/多副旋翼连续失效</td><td>推进</td><td>无法维持姿态，可能失控下坠</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>H3</td><td>飞控死机或主备切换失败</td><td>飞控航电</td><td>姿态/航线失控，自动返航不可用</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>H4</td><td>电池单体热失控、蔓延至电池包或结构</td><td>能源</td><td>动力骤失、起火冒烟、结构强度下降</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>H5</td><td>高压配电/供电母线故障</td><td>能源/配电</td><td>多台电机同时断电，冗余丧失</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>H6</td><td>碳纤维机身/桨叶疲劳、撞击或异物损伤</td><td>结构</td><td>结构承载下降、桨叶断裂甩出</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>H7</td><td>强阵风、下洗气流、近地面风切变</td><td>环境/气动</td><td>姿态扰动、偏出起降点、接地危险</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>H8</td><td>通信/链路中断，遥控或调度失联</td><td>通信</td><td>无法外部干预，依赖机载自主处置</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>H9</td><td>低高度失效，开伞或迫降窗口不足</td><td>救生</td><td>乘员及地面人员暴露于撞击风险</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>H10</td><td>坠毁/坠落至人群、道路或建筑区</td><td>运行/第三方</td><td>地面第三方伤亡与财产损失</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>H11</td><td>乘员操作失误、超重超载、未系约束</td><td>人因</td><td>起飞性能不足、着陆过载、乘员抛撞</td><td><span class="tag t-mid">中</span></td></tr>
+  </table>
+</section>
+
+<!-- ================= 05 结构与动力 ================= -->
+<section id="s4">
+  <div class="sec-head"><span class="no">05</span><h2 class="title">结构与动力系统安全分析 <span class="en">Structure and Propulsion</span></h2>
+
+  <figure>
+    <img src="assets/x2-studio.jpg" alt="X2 静态棚拍">
+    <figcaption>图 2：旅航者 X2 封闭式座舱多旋翼平台。全机身碳纤维主体结构，兼顾轻量化与高强度。</figcaption>
+  </figure>
+
+  <h3>分布式电推进与动力冗余</h3>
+  <p>X2 为 4 轴 8 桨纯电多旋翼布局，8 台电机分别驱动 8 副螺旋桨。公开介绍中，四个螺旋桨即可满足日常飞行所需升力，八副桨构成一整套备份；飞控调配下通常保证 <strong>6 副旋翼正常工作即可安全起降</strong>。这意味着在单台电机/单桨失效（H1）时，系统有动力裕度通过其余旋翼重新分配拉力与力矩，维持可控飞行并就近着陆。</p>
+  <ul class="check">
+    <li><strong>冗余逻辑：</strong>分布式推进把“一台发动机决定全机命运”改成多单元分担，单点失效后仍有剩余升力和操纵力矩，是多旋翼载人平台容错的基础。</li>
+    <li><strong>裕度边界：</strong>6 桨可安全起降是设计口径，其成立前提是失效位置、剩余功率、载重、高度与气象都在包线内；连续或同侧多桨失效（H2）仍可能超出容错能力。</li>
+    <li><strong>待验证项：</strong>单电机失效后的姿态恢复时间、剩余桨叶的功率/温升裕度、故障注入下的控制律表现，需要在审定试飞中给出定量证据，而非仅靠“能顶上去”的定性描述。</li>
+  </ul>
+
+  <h3>结构安全</h3>
+  <p>机身主体与桨叶采用碳纤维材料，以减重换取载重与续航；碳纤维在高强度的同时存在损伤不易目视发现、受冲击后分层等特点。结构安全需关注：</p>
+  <ul class="check">
+    <li>桨叶与机臂的疲劳寿命、循环次数与定检更换标准；</li>
+    <li>旋翼甩出防护（桨叶断裂后的包容与碎片抑制）；</li>
+    <li>起飞着陆冲击、异物打伤、腐蚀与存储环境对结构的影响；</li>
+    <li>乘员座舱的滚撞、挤压与约束系统设计。</li>
+  </ul>
+
+  <div class="callout">结构与动力的安全论证应覆盖：静强度与刚度、疲劳寿命、桨叶包容、坠撞生存性，以及动力失效后的可控着陆能力；这些项目在载人适航中都有对应的符合性验证要求。</div>
+</section>
+
+<!-- ================= 06 飞控冗余 ================= -->
+<section id="s5">
+  <div class="sec-head"><span class="no">06</span><h2 class="title">飞控、供电与通信冗余 <span class="en">Flight Control, Power and Communication Redundancy</span></h2>
+
+  <h3>飞控三套备份与切换</h3>
+  <p>公开材料显示 X2 飞控系统共三套、互为备份；一套停止工作时自动切换到另一套继续工作，飞控“宕机”后可在 <strong>约两毫秒</strong>内切换到备份飞控。自动模式下具备多维环境融合感知、自主航线规划、自主返航与降落视野辅助，并配有单杆操纵以降低操作复杂度。</p>
+  <table>
+    <tr><th>关键系统</th><th>公开冗余措施</th><th>仍需验证的安全要点</th></tr>
+    <tr><td>飞控计算机</td><td>三套互备，毫秒级切换</td><td>三机表决/故障隔离、共因失效（同一软件缺陷、同一供电）、切换瞬间控制连续性</td></tr>
+    <tr><td>供电</td><td>关键供电有冗余备份</td><td>高压母线分段、低压备份电源、单母线故障后关键负载存活时间</td></tr>
+    <tr><td>通信链路</td><td>通信冗余</td><td>失联后机载自主决策能力、重连策略、链路丢失告警与处置程序</td></tr>
+    <tr><td>操控/操纵</td><td>操控链路备份，手动/自动双模式</td><td>自动到手动的交接权限、操纵回路失效后的降级控制</td></tr>
+    <tr><td>感知与导航</td><td>环境融合感知、降落辅助</td><td>传感器冗余与冲突裁决、GNSS 失效/干扰下的姿态与定位保持</td></tr>
+  </table>
+
+  <div class="callout warn">冗余最容易被“看起来有备份”高估。真正的容错要排除共因失效：三套飞控若运行同一份未隔离的软件、共用同一组传感器或同一路供电，单一根源故障仍可能同时打掉多份备份。安全案例需要说明冗余单元在硬件、软件、供电与信号上的独立性。</div>
+</section>
+
+<!-- ================= 07 电池 ================= -->
+<section id="s6">
+  <div class="sec-head"><span class="no">07</span><h2 class="title">电池与热失控安全 <span class="en">Battery and Thermal Runaway</span></h2>
+  <p>纯电 eVTOL 的能源安全是与推进并列的高风险项。垂直起降需要瞬时高功率输出，航空器对重量又高度敏感，电池必须同时兼顾能量密度、功率密度与安全性；而航空场景对动力失效的容忍度远低于地面车辆。</p>
+
+  <h3>X2 能源相关风险与设计关注点</h3>
+  <ul class="check">
+    <li><strong>热失控蔓延（H4）：</strong>单体电芯过热、短路后是否向相邻电芯、电池包和机体结构蔓延，需要热管理、隔热隔离、排烟排爆与结构防护共同保证。</li>
+    <li><strong>高功率与温升：</strong>起降阶段大电流放电带来温升，需监测电芯温度、内阻与健康状态，限制过载使用。</li>
+    <li><strong>电量与剩余能量裕度：</strong>载重、气温、海拔和风况会改变可用能量，必须保留返航/迫降所需的电量裕度，而非按标称续航飞满。</li>
+    <li><strong>充电与存储安全：</strong>超充寿命、停放自放电、火灾监测与灭火/排烟措施。</li>
+  </ul>
+
+  <p>行业进展可作参照：载人 eVTOL 航空电池已出现“两颗相邻电芯热失控不扩散”的验证案例，安全设计由单体材料延伸到电池包热管理、热失控隔离、结构防护、故障监测和系统级冗余。对 X2 及后续飞行体而言，电池系统级的热失控抑制试验与失效后动力存活时间，是取证前必须补齐的证据。</p>
+
+  <div class="callout danger">电池热失控属于高严重度危险源：一旦在空中起火或失去动力，处置窗口极短。公开演示飞行不能替代“热失控不扩散 + 失效后可控着陆 + 地面灭火预案”的成套验证。</div>
+</section>
+
+<!-- ================= 08 故障树 ================= -->
+<section id="s7">
+  <div class="sec-head"><span class="no">08</span><h2 class="title">故障树分析（FTA） <span class="en">Fault Tree Analysis</span></h2>
+  <p>以顶事件“载人飞行中航空器失控/坠毁”为目标，自上而下追溯可能的底层故障原因，识别需要加冗余或监控的关键路径。下图为定性故障树结构（教学梳理，非定量可靠性模型）。</p>
+
+  <div class="tree">
+<div class="lvl1"><b>顶事件：航空器失控 / 坠毁（Catastrophic）</b></div>
+<div class="lvl2">├─ 推进丧失或不对称</div>
+<div class="lvl3">│  ├─ 多副旋翼/电机连续失效（H2）</div>
+<div class="lvl3">│  ├─ 高压配电母线故障致多机断电（H5）</div>
+<div class="lvl3">│  └─ 桨叶断裂/结构甩出（H6）</div>
+<div class="lvl2">├─ 飞行控制丧失</div>
+<div class="lvl3">│  ├─ 主备飞控同时失效或切换失败（H3）</div>
+<div class="lvl3">│  ├─ 传感器冲突未被正确裁决</div>
+<div class="lvl3">│  └─ 导航/GNSS 干扰或丢失致偏航失控</div>
+<div class="lvl2">├─ 能源丧失</div>
+<div class="lvl3">│  ├─ 电池热失控蔓延（H4）</div>
+<div class="lvl3">│  └─ 电量耗尽/虚假电量估计</div>
+<div class="lvl2">├─ 环境超出包线</div>
+<div class="lvl3">│  ├─ 强阵风/风切变超出操纵能力（H7）</div>
+<div class="lvl3">│  └─ 超载起飞致性能不足（H11）</div>
+<div class="lvl2">└─ 应急处置失败</div>
+<div class="lvl3">   ├─ 低高度开伞窗口不足（H9）</div>
+<div class="lvl3">   └─ 迫降点无可利用场地 / 地面人员未隔离（H10）</div>
+  </div>
+
+  <p>故障树给出的改进方向：对“推进丧失”靠分布式冗余与桨叶包容；对“飞控丧失”靠独立三余度与共因排除；对“能源丧失”靠电池分段、热失控隔离与电量管理；对“应急处置失败”则要靠最低安全高度、可迫降场地规划和地面隔离程序共同兜底。</p>
+</section>
+
+<!-- ================= 09 FMEA ================= -->
+<section id="s8">
+  <div class="sec-head"><span class="no">09</span><h2 class="title">失效模式与影响分析（FMEA） <span class="en">Failure Modes and Effects Analysis</span></h2>
+  <p>按子系统列出典型失效模式、原因、后果与现有缓解措施，并标出残余风险。严重度（S）、发生度（O）、探测度（D）为教学相对评级（1–5，越大越不利），用于排序，不代表实测概率。</p>
+  <table>
+    <tr><th>子系统</th><th>失效模式</th><th>主要原因</th><th>对整机影响</th><th>现有缓解</th><th>S</th><th>残余风险</th></tr>
+    <tr><td>旋翼/电机</td><td>单桨停转、电机卡滞或超速</td><td>电机故障、电控损坏、异物打伤、轴承磨损</td><td>升力/力矩不对称，姿态偏斜</td><td>8 桨分布式冗余，6 桨可起降，飞控重新分配力矩</td><td>4</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>旋翼/电机</td><td>同侧多桨连续失效</td><td>共因供电/控制故障、结构损坏</td><td>姿态不可控，被迫下坠</td><td>配电与操控冗余；极端情况整机伞降</td><td>5</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>飞控</td><td>计算机死机、输出错误指令</td><td>软件缺陷、硬件故障、电磁干扰</td><td>姿态/航线失控</td><td>三套飞控互备，毫秒级切换；自主返航</td><td>5</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>电池</td><td>单体热失控、包内蔓延</td><td>内短路、过充过放、机械损伤、过热</td><td>起火、动力骤失、结构受损</td><td>热管理与监测；行业已有热失控不扩散验证方向</td><td>5</td><td><span class="tag t-low">高</span></td></tr>
+    <tr><td>配电</td><td>母线短路、接触器失效</td><td>线路老化、进水、振动松动</td><td>多台电机断电</td><td>供电冗余、分段保护</td><td>4</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>结构</td><td>碳纤维分层、桨叶疲劳裂纹</td><td>循环载荷、撞击、存储环境</td><td>承载下降、碎片甩出</td><td>碳纤维选材；需定检与寿命管理</td><td>4</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>感知导航</td><td>传感器冲突、定位丢失</td><td>遮挡、干扰、器件漂移</td><td>误判姿态/位置，降落偏差</td><td>多源融合感知、降落视野辅助</td><td>3</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>通信</td><td>遥控/调度链路中断</td><td>距离、遮挡、干扰</td><td>失去外部干预</td><td>链路冗余；机载自主返航/迫降</td><td>3</td><td><span class="tag t-mid">中</span></td></tr>
+    <tr><td>人因</td><td>超载、误操作、未系约束</td><td>准备不足、训练不够、程序疏漏</td><td>性能不足、乘员抛撞</td><td>双驾驶模式、单杆简化操作；需检查单与训练</td><td>3</td><td><span class="tag t-mid">中</span></td></tr>
+  </table>
+</section>
+
+<!-- ================= 10 应急救生 ================= -->
+<section id="s9">
+  <div class="sec-head"><span class="no">10</span><h2 class="title">应急救生与地面人员隔离 <span class="en">Emergency Recovery and Third-Party Safety</span></h2>
+
+  <h3>整机多伞救生系统</h3>
+  <p>作为冗余飞不掉时的最后一道保障，汇天自研整机多伞救生系统（分布式降落伞）。公开试飞记录显示：在约 50 米高度弹射展开多组大型降落伞，飞行器以约 <strong>5.2 m/s</strong>（接近自行车行进速度）的下降率落地，机体总体完好。因低空开伞对开伞时间要求极高，方案采用多个小伞以缩短开伞时间，而不是依赖一具大伞。</p>
+  <ul class="check">
+    <li><strong>救生定位：</strong>整机伞降是动力/姿态全部失效后的最后手段，用于把撞击能量降到乘员可承受范围，而不是常规着陆方式。</li>
+    <li><strong>高度窗口：</strong>50 米超低空开伞是关键能力，但开伞延迟、姿态不利、载荷与风况都会影响最终下降率和落点；越低空，缓冲裕度越小（H9）。</li>
+    <li><strong>落点与第三方：</strong>伞降不能选择精确落点，坠毁/坠落对地面人员、道路和建筑的风险（H10）必须通过隔离场地、航线规划和运行程序控制。</li>
+  </ul>
+
+  <figure>
+    <img src="assets/x2-city.jpg" alt="城市楼宇间飞行构想场景">
+    <figcaption>图 3：城市低空飞行构想场景。越是临近人群与建筑，越需要地面人员隔离、迫降场地预设和坠落风险评估。</figcaption>
+  </figure>
+
+  <h3>乘员与地面防护要点</h3>
+  <table>
+    <tr><th>对象</th><th>防护措施方向</th><th>说明</th></tr>
+    <tr><td>乘员</td><td>约束系统、座舱滚撞/挤压生存空间、应急出口</td><td>坠撞工况下保持乘员在位，避免二次抛撞；保留可脱离座舱的通道</td></tr>
+    <tr><td>旋翼伤害</td><td>桨叶包容、必要的防护围罩思路</td><td>防止桨叶断裂碎片甩出，地面接近时避免接触高速桨叶</td></tr>
+    <tr><td>地面第三方</td><td>场地隔离、净空区、航线避人口密集区、围观管控</td><td>演示与试飞划定安全距离，设置围挡和警戒；城市运行需vertiport 与航线风险评估</td></tr>
+    <tr><td>应急处置</td><td>地面消防、灭火、排烟、残骸处置与事故报告程序</td><td>电池火灾、碎片散落和人员救援需预先预案与演练</td></tr>
+  </table>
+</section>
+
+<!-- ================= 11 适航与运行 ================= -->
+<section id="s10">
+  <div class="sec-head"><span class="no">11</span><h2 class="title">适航审定与运行安全 <span class="en">Airworthiness and Operational Safety</span></h2>
+  <p>设计冗余是航空器安全的必要条件，但商业载人运行还要通过法定适航与运行资质闭环。截至 2026 年 11 月，X2 作为验证平台完成了多地受控试飞演示；承接产品化的后续飞行体处于型号审定最后阶段。</p>
+
+  <table>
+    <tr><th>合规环节</th><th>状态（公开口径）</th><th>对安全论证的含义</th></tr>
+    <tr><td>特许飞行证 / 试飞许可</td><td>X2 已在国内、迪拜等受控条件下取得飞行许可并完成演示</td><td>仅支持限定条件下的试验/演示飞行，不等同商业载人适航</td></tr>
+    <tr><td>TC 型号合格证</td><td>后续飞行体申请已受理，符合性验证试验与 TIA 推进中，证书尚未正式下发</td><td>安全案例、结构/动力/电池/飞控符合性证据正在局方审查下形成</td></tr>
+    <tr><td>PC 生产许可证</td><td>公开资料未见齐套</td><td>批量生产的一致性与质量体系尚未完成审定</td></tr>
+    <tr><td>AC 适航证 / OC 运营合格证</td><td>尚未在公开资料中见齐套</td><td>面向公众的收费载人运行仍不具备合法资质</td></tr>
+  </table>
+
+  <h3>运行层面的安全要素</h3>
+  <ul class="check">
+    <li><strong>人员资质：</strong>试飞员/运营驾驶员训练、考核与复训，应急处置程序熟练程度；</li>
+    <li><strong>气象与净空窗口：</strong>风速、能见度、降水、阵风与净空条件限制，超窗口不起飞；</li>
+    <li><strong>维护与健康管理：</strong>旋翼、电机、电池、桨叶与结构的定检、寿命件更换和故障记录追溯；</li>
+    <li><strong>监视与通信：</strong>低空通信导航监视覆盖、失联处置与空管协调；</li>
+    <li><strong>保险与事故预案：</strong>第三方责任保险、应急救援、残骸处置与事故调查机制。</li>
+  </ul>
+
+  <div class="callout warn">关键边界：在 TC、PC、AC、OC 正式下发前，任何面向公众的收费载人飞行都不成立；演示飞行中的安全表现，不能外推为全天候、城市上空、载客商业运行的安全性。</div>
+</section>
+
+<!-- ================= 12 残余风险 ================= -->
+<section id="s11">
+  <div class="sec-head"><span class="no">12</span><h2 class="title">残余风险与改进建议 <span class="en">Residual Risk and Recommendations</span></h2>
+  <p>综合上述分析，X2 已具备分布式动力、多套飞控与整机伞降等安全骨架，但距离载人商业运行所需的“可定量、可验证、可追溯”的安全证据仍有差距。下表列出主要残余风险与建议的闭合方向。</p>
+
+  <table>
+    <tr><th>残余风险</th><th>现状判断</th><th>建议改进 / 验证方向</th></tr>
+    <tr><td>电池热失控与蔓延</td><td>公开以设计冗余为主，缺少整机级热失控不扩散与失效后存活试验披露</td><td>电池包热隔离、排烟排爆、结构防护；相邻电芯热失控不扩散验证；失效后动力与灭火预案</td></tr>
+    <tr><td>多动力/多系统共因失效</td><td>有备份，但共因软件、供电、传感器独立性需说明</td><td>三余度独立供电与信号隔离、软件多样性/隔离、共因分析（CCA）与故障注入试验</td></tr>
+    <tr><td>低高度应急窗口</td><td>具备 50 米开伞能力，但低空缓冲裕度有限</td><td>明确最低安全高度与开伞门限；优化伞系统开伞速度；预设就近迫降场地</td></tr>
+    <tr><td>城市/人群上空第三方风险</td><td>当前以封闭场地演示为主</td><td>航线避密集区、起降场隔离、坠落风险评估、地面警戒与应急救援预案</td></tr>
+    <tr><td>结构疲劳与桨叶包容</td><td>碳纤维轻量化，寿命与包容证据需补齐</td><td>疲劳寿命定检、桨叶包容试验、损伤检测与寿命件更换标准</td></tr>
+    <tr><td>人因与运行程序</td><td>双模式与单杆降低门槛，但训练/检查单需体系化</td><td>机组训练考核、起飞前检查单、载重与气象限制、应急程序演练与记录</td></tr>
+    <tr><td>定量安全证据不足</td><td>以定性设计与演示为主，缺少失效概率数据</td><td>建立完整安全案例：危险源清单、风险接受原则、安全需求与独立验证，对齐适航等级 10⁻⁷～10⁻⁹ 目标</td></tr>
+  </table>
+
+  <div class="card">
+    <p><strong>总体安全结论：</strong>作为载人 eVTOL 验证平台，X2 在动力分布、飞控冗余和整机救生上做出了符合多旋翼思路的安全布置，能够支撑受控条件下的试飞与演示；但其安全论证仍停留在工程演示阶段，电池热失控、共因失效、低空应急和地面第三方风险是尚未闭合的高风险项。真正面向公众的商业载人安全，取决于后续机型能否在适航审定中提交完整、可验证的定量安全证据，并配套人员、维护、气象、场地与保险的运行体系。</p>
+  </div>
+</section>
+
+<!-- ================= 13 参考文献 ================= -->
+<section id="s12">
+  <div class="sec-head"><span class="no">13</span><h2 class="title">参考文献 <span class="en">References</span></h2>
+  <ol class="refs">
+    <li>求是网：《飞行汽车拉动低空经济“起飞”》（2024-06-19，X2 单电机失效迫降、飞控两毫秒切换、50 米开伞与 15000 余架次安全试飞），<a href="http://www.qstheory.cn/laigao/ycjx/2024-06/19/c_1130165009.htm">qstheory.cn</a></li>
+    <li>广州市科学技术局：《科技周刊｜低空载人飞行器硬科技傍身：一键驾驶起降，自动处理突发》（8 旋翼保留 6 副可安全起降、分布式多伞设计），<a href="http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215523.html">kjj.gz.gov.cn</a></li>
+    <li>小鹏汽车官方：《小鹏汇天“陆地航母”飞行汽车海外首秀，计划 2026 年量产交付》（全域冗余：动力、飞控、供电、通信、操控备份与无缝衔接），<a href="https://www.xiaopeng.com/news/company_news/5438.html">xiaopeng.com/news/company_news/5438.html</a></li>
+    <li>《航空动力学报》：《基于 FMEA 和 DFTA 的电动机控制器可靠性评估》（eVTOL 电推进系统单电机失效容错与可靠性分级），<a href="http://www.jasp.com.cn/hkdlxb/cn/article/doi/10.13224/j.cnki.jasp.20230656?viewType=HTML">jasp.com.cn</a></li>
+    <li>上海证券报/搜狐：《航空电池走向工程验证 技术与市场仍需双向突破》（航空电池热管理、热失控隔离、故障监测与系统级冗余），<a href="https://www.sohu.com/a/1106984650_120988576">sohu.com</a></li>
+    <li>绿色航空智能制造交流会资料：《高安全智能飞控助力绿色飞行》（载人飞行器灾难性失效概率 10⁻⁷～10⁻⁹ 目标与失效等级 FDAL 划分），<a href="https://www.iaga-global.org/Uploads/userfiles/a7ca24abecae271d07d6d753b3cae952/files/2026GAIMEC/pdf/2026%E7%BB%BF%E8%89%B2%E8%88%AA%E7%A9%BA%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E4%BA%A4%E6%B5%81%E4%BC%9A-%E5%AE%8B%E9%A9%B7%E9%B9%8F.pdf">iaga-global.org</a></li>
+    <li>eVTOL Vehicle Reliability and Safety Analysis（FMEA 子系统分解：起落架、旋翼/电机、电气、结构与安全），<a href="https://arthurchadwickcom.files.wordpress.com/2023/01/publication-3-published.pdf">研究论文 PDF</a></li>
+    <li>课程参考范例：The Flying Tesla Roadster — 技术、场景与市场可行性，<a href="https://lab.autozyx.com/fundamentals-of-flying-vehicle-technology/tesla-flying-roadster/">lab.autozyx.com</a></li>
+  </ol>
+  <p style="font-size:13px;color:var(--muted);margin-top:12px">说明：企业官网与媒体报道属于自证/转述材料，适航状态以民航局正式文件为准；本报告中的风险等级、FMEA 评级为教学研判，参数与证据截至 2026 年 11 月，后续进展可能更新。</p>
+</section>
+
+</main>
+
+<footer>
+  <div>《飞行汽车技术基础》课程作业-2 · 小鹏汇天旅航者 X2 全方位安全分析</div>
+  <div style="margin-top:6px;opacity:.7">系统安全工程 · 危险源识别 · FTA/FMEA · 冗余与救生 · 适航与运行　|　证据截止 2026-11</div>
+</footer>
+
+</body>
+</html>
